@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Service\ClockodoService;
+use App\Service\ForgottenEntryService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -23,7 +24,7 @@ class TestNotificationController extends AbstractController
     /**
      * @Route("/test/notification", name="test_notification")
      */
-    public function index(ClockodoService $clockodo): Response
+    public function index(ClockodoService $clockodo, ForgottenEntryService $forgottenService): Response
     {
 
         $entries = $clockodo->getEntries();
@@ -41,28 +42,9 @@ class TestNotificationController extends AbstractController
         }
 
         echo '<h2>Missing time:</h2>';
+        $missing = $forgottenService->getMissingTimes();        
 
-        $today = new \DateTimeImmutable("now");
-        $lastWeek = $today->modify('-7 day');
-        $yesterday = $today->modify('-1 day');
-
-        $missing = [];
-
-        for($i = new \DateTime($lastWeek->format('Y-m-d')); $i <= $yesterday; $i->modify('+1 day')){
-            if ($i->format('w') !== '0' && $i->format('w') !== '6'){
-
-                if (!in_array($i, $entries) && !in_array($i, $absence)){
-                    $missing[] = \DateTimeImmutable::createFromMutable($i);
-                }                
-            }
-        }
-
-        foreach ($missing as $entry){
-            $notification = (new Notification('Clockodo Zeiterfassung'))
-            ->content('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.')
-            ->importance(Notification::IMPORTANCE_HIGH);
-    
-            $this->notifier->send($notification);   
+        foreach ($missing as $entry){  
             echo '<p>'.$entry->format('Y-m-d').'</p>'; 
         }
         return new Response();

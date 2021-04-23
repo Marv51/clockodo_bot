@@ -22,8 +22,13 @@ class  ClockodoService
         $this->user_token = $user_token;
     }
 
-    function getEntries(){
+    private ?array $entry_days_cache = null;
+    private ?array $absences_cache = null;
 
+    function getEntries(){
+        if ($this->entry_days_cache !== null){
+            return $this->entry_days_cache;
+        }
         $today = new \DateTimeImmutable("now");
         $lastWeek = $today->modify('-7 day');
         $yesterday = $today->modify('-1 day');
@@ -48,13 +53,16 @@ class  ClockodoService
                 $entry_days[] = $date_from;
             }
         }
+        $this->entry_days_cache = $entry_days;
 
         return $entry_days;
 
     }
 
     function getAbsences() : array{
-
+        if ($this->absences_cache !== null){
+            return $this->absences_cache;
+        }
         $today = new \DateTimeImmutable("now");
 
         $response = $this->client->request(
@@ -80,6 +88,8 @@ class  ClockodoService
                 }
             }
         }
+        $this->absences_cache = $absence_days;
+
         return $absence_days;
     }
 
