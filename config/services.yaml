@@ -29,3 +29,9 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    App\Service\ClockodoService:
+        arguments:
+            $user_id: '%env(resolve:CLOCKODO_USER_ID)%'
+            $user_email: '%env(resolve:CLOCKODO_USER_EMAIL)%'
+            $user_token: '%env(resolve:CLOCKODO_USER_TOKEN)%'
