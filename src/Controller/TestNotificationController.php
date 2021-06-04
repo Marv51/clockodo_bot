@@ -31,6 +31,8 @@ class TestNotificationController extends AbstractController
 
         $absence = $clockodo->getAbsences();
 
+        $nonbusiness = $clockodo->getNonBusinessDays();
+
         echo '<h2>Entered time:</h2>';
         foreach ($entries as $entry){
             echo '<p>'.$entry->format('Y-m-d').'</p>';
@@ -38,6 +40,11 @@ class TestNotificationController extends AbstractController
 
         echo '<h2>Absent time:</h2>';
         foreach ($absence as $entry){
+            echo '<p>'.$entry->format('Y-m-d').'</p>';
+        }
+
+        echo '<h2>Non business days:</h2>';
+        foreach ($nonbusiness as $entry){
             echo '<p>'.$entry->format('Y-m-d').'</p>';
         }
 

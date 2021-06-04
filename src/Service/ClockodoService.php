@@ -3,6 +3,8 @@
 namespace App\Service;
 
 use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Symfony\Contracts\Cache\ItemInterface;
+use Symfony\Contracts\Cache\CacheInterface;
 
 class  ClockodoService
 {
@@ -14,16 +16,20 @@ class  ClockodoService
     private string $user_id;
     private string $user_email;
     private string $user_token;
+
+    private CacheInterface $cache;
     
-    function __construct(HttpClientInterface $client, string $user_id, string $user_email, string $user_token){
+    function __construct(HttpClientInterface $client, string $user_id, string $user_email, string $user_token, CacheInterface $cache){
         $this->client = $client;
         $this->user_id = $user_id;
         $this->user_email = $user_email;
         $this->user_token = $user_token;
+        $this->cache = $cache;
     }
 
     private ?array $entry_days_cache = null;
     private ?array $absences_cache = null;
+    private ?array $nonBusiness_cache = null;
 
     function getEntries(){
         if ($this->entry_days_cache !== null){
@@ -57,6 +63,38 @@ class  ClockodoService
 
         return $entry_days;
 
+    }
+
+
+    public function getNonBusinessDays() : array {
+        $value = $this->cache->get('nonbusinessdays', function (ItemInterface $item) {
+            $item->expiresAfter(60*60*24);
+
+            $today = new \DateTimeImmutable("now");
+
+            $response = $this->client->request(
+                'GET',
+                'https://my.clockodo.com/api/nonbusinessdays?year='.$today->format('Y').'&nonbusinessgroups_id=5627',
+                [
+                    'headers' => [
+                        'X-ClockodoApiUser' => $this->user_email,
+                        'X-ClockodoApiKey' => $this->user_token
+                    ],
+                ]
+            );
+    
+            $nonbusiness = [];
+    
+            foreach ($response->toArray()['nonbusinessdays'] as $day){
+                $date = new \DateTimeImmutable($day['date']);
+                $nonbusiness[] = $date;
+            }
+
+            
+        
+            return $nonbusiness;
+        });
+        return $value;
     }
 
     function getAbsences() : array{
