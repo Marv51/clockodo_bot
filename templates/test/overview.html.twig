@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+    </head>
+<body>
+
+<h2>Entered time:</h2>
+{% for entry in entries %}
+        <p>{{ entry | date('Y-m-d') }}</p>
+{% endfor %}
+
+
+<h2>Absent time:</h2>
+{% for entry in absences %}
+        <p>{{ entry | date('Y-m-d') }}</p>
+{% endfor %}
+
+<h2>Non business days:</h2>
+{% for entry in nonbusiness %}
+        <p>{{ entry | date('Y-m-d') }}</p>
+{% endfor %}
+
+<h2>Missing time:</h2>
+{% for entry in missings %}
+        <p>{{ entry | date('Y-m-d') }}</p>
+{% endfor %}
+
+</body>
+</html>

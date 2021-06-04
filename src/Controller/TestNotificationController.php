@@ -31,22 +31,15 @@ class TestNotificationController extends AbstractController
 
         $absence = $clockodo->getAbsences();
 
-        echo '<h2>Entered time:</h2>';
-        foreach ($entries as $entry){
-            echo '<p>'.$entry->format('Y-m-d').'</p>';
-        }
+        $nonbusiness = $clockodo->getNonBusinessDays();
 
-        echo '<h2>Absent time:</h2>';
-        foreach ($absence as $entry){
-            echo '<p>'.$entry->format('Y-m-d').'</p>';
-        }
+        $missing = $forgottenService->getMissingTimes();
 
-        echo '<h2>Missing time:</h2>';
-        $missing = $forgottenService->getMissingTimes();        
-
-        foreach ($missing as $entry){  
-            echo '<p>'.$entry->format('Y-m-d').'</p>'; 
-        }
-        return new Response();
+        return $this->render('test/overview.html.twig', [
+            'missings' => $missing,
+            'nonbusiness' => $nonbusiness,
+            'absences' => $absence,
+            'entries' => $entries
+        ]);
     }
 }
