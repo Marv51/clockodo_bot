@@ -1,3 +1,3 @@
-#index:
-#    path: /
-#    controller: App\Controller\DefaultController::index
+test_notification:
+    path: /test/notification
+    controller: App\Controller\TestNotificationController::index

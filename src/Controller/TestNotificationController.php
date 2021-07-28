@@ -21,9 +21,6 @@ class TestNotificationController extends AbstractController
     }
 
 
-    /**
-     * @Route("/test/notification", name="test_notification")
-     */
     public function index(ClockodoService $clockodo, ForgottenEntryService $forgottenService): Response
     {
 
