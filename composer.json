@@ -9,16 +9,16 @@
         "php": ">=7.4.0",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "symfony/console": "5.3.*",
-        "symfony/dotenv": "5.3.*",
+        "symfony/console": "^5.4",
+        "symfony/dotenv": "^5.4",
         "symfony/flex": "^1.3.1",
-        "symfony/framework-bundle": "5.3.*",
-        "symfony/google-chat-notifier": "5.3.*",
-        "symfony/http-client": "5.3.*",
-        "symfony/notifier": "5.3.*",
-        "symfony/runtime": "5.3.*",
-        "symfony/twig-bundle": "5.3.*",
-        "symfony/yaml": "5.3.*"
+        "symfony/framework-bundle": "^5.4",
+        "symfony/google-chat-notifier": "^5.4",
+        "symfony/http-client": "^5.4",
+        "symfony/notifier": "^5.4",
+        "symfony/runtime": "^5.4",
+        "symfony/twig-bundle": "^5.4",
+        "symfony/yaml": "^5.4"
     },
     "config": {
         "optimize-autoloader": true,
@@ -61,12 +61,12 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "5.3.*"
+            "require": "5.4.*"
         }
     },
     "require-dev": {
         "symfony/maker-bundle": "^1.30",
-        "symfony/web-profiler-bundle": "5.3.*",
-        "symfony/stopwatch": "5.3.*"
+        "symfony/web-profiler-bundle": "^5.4",
+        "symfony/stopwatch": "^5.4"
     }
 }
