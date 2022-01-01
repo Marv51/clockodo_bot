@@ -65,47 +65,52 @@ class  ClockodoService
 
     }
 
+    private function getNonBusinessDaysForYear(int $year) :  array{
+        $response = $this->client->request(
+            'GET',
+            'https://my.clockodo.com/api/nonbusinessdays?year='.$year.'&nonbusinessgroups_id=5627',
+            [
+                'headers' => [
+                    'X-ClockodoApiUser' => $this->user_email,
+                    'X-ClockodoApiKey' => $this->user_token
+                ],
+            ]
+        );
+
+        $nonbusiness = [];
+
+        foreach ($response->toArray()['nonbusinessdays'] as $day){
+            $date = new \DateTimeImmutable($day['date']);
+            $nonbusiness[] = $date;
+        }
+        return $nonbusiness;
+    }
+
 
     public function getNonBusinessDays() : array {
         $value = $this->cache->get('nonbusinessdays', function (ItemInterface $item) {
             $item->expiresAfter(60*60*24);
 
             $today = new \DateTimeImmutable("now");
+            $nonbusiness = $this->getNonBusinessDaysForYear($today->format('Y'));
 
-            $response = $this->client->request(
-                'GET',
-                'https://my.clockodo.com/api/nonbusinessdays?year='.$today->format('Y').'&nonbusinessgroups_id=5627',
-                [
-                    'headers' => [
-                        'X-ClockodoApiUser' => $this->user_email,
-                        'X-ClockodoApiKey' => $this->user_token
-                    ],
-                ]
-            );
-    
-            $nonbusiness = [];
-    
-            foreach ($response->toArray()['nonbusinessdays'] as $day){
-                $date = new \DateTimeImmutable($day['date']);
-                $nonbusiness[] = $date;
+            $lastWeek = $today->modify('-7 day');
+            if ($lastWeek->format('Y') != $today->format('Y')) {
+                $nonbusiness_last = $this->getNonBusinessDaysForYear($lastWeek->format('Y'));
+                foreach ($nonbusiness_last as $b) {
+                    $nonbusiness[] = $b;
+                }
             }
 
-            
-        
             return $nonbusiness;
         });
         return $value;
     }
 
-    function getAbsences() : array{
-        if ($this->absences_cache !== null){
-            return $this->absences_cache;
-        }
-        $today = new \DateTimeImmutable("now");
-
+    private function getAbsencesForYear(int $year) : array {
         $response = $this->client->request(
             'GET',
-            'https://my.clockodo.com/api/absences?year='.$today->format('Y').'&users_id='.$this->user_id,
+            'https://my.clockodo.com/api/absences?year='.$year.'&users_id='.$this->user_id,
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
@@ -126,6 +131,25 @@ class  ClockodoService
                 }
             }
         }
+        return $absence_days;
+    }
+
+    public function getAbsences() : array{
+        if ($this->absences_cache !== null){
+            return $this->absences_cache;
+        }
+        $today = new \DateTimeImmutable("now");
+
+        $absence_days = $this->getAbsencesForYear($today->format('Y'));
+        
+        $lastWeek = $today->modify('-7 day');
+        if ($lastWeek->format('Y') != $today->format('Y')) {
+            $absence_last = $this->getAbsencesForYear($lastWeek->format('Y'));
+            foreach ($absence_last as $b) {
+                $absence_days[] = $b;
+            }
+        }
+
         $this->absences_cache = $absence_days;
 
         return $absence_days;
