@@ -10,16 +10,25 @@ use Symfony\Component\Routing\Annotation\Route;
 use Symfony\Component\Notifier\Notification\Notification;
 use Symfony\Component\Notifier\NotifierInterface;
 use Symfony\Component\Notifier\Recipient\Recipient;
+use Symfony\Component\Notifier\ChatterInterface;
+use Symfony\Component\Notifier\Message\ChatMessage;
 
 class TestNotificationController extends AbstractController
 {
 
-    private NotifierInterface $notifier;
+    private ChatterInterface $notifier;
 
-    function __construct(NotifierInterface $notifier){
+    function __construct(ChatterInterface $notifier){
         $this->notifier = $notifier;
     }
 
+
+    public function teams() : Response{
+        $notification = (new ChatMessage('Vorsicht: Am wurde keine Zeit erfasst.'));
+
+        $this->notifier->send($notification); 
+        return new Response();
+    }
 
     public function index(ClockodoService $clockodo, ForgottenEntryService $forgottenService): Response
     {

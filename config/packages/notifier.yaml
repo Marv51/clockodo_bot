@@ -1,7 +1,7 @@
 framework:
     notifier:
         chatter_transports:
-            GoogleChat: '%env(GOOGLE_CHAT_DSN)%'
+            teams: '%env(MICROSOFT_TEAMS_DSN)%'
         #    telegram: '%env(TELEGRAM_DSN)%'
         #texter_transports:
         #    twilio: '%env(TWILIO_DSN)%'

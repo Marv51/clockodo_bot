@@ -51,8 +51,11 @@ class SendNotificationsCommand extends Command
         $missing = $this->forgottenService->getMissingTimes();
 
         foreach ($missing as $entry){  
-            $notification = (new Notification('Clockodo Zeiterfassung'))
-            ->content('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.')
+
+            //$notification = (new Notification('Clockodo Zeiterfassung'))
+            //->content('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.')
+
+            $notification = (new Notification('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.'))
             ->importance(Notification::IMPORTANCE_HIGH);
 
             $this->notifier->send($notification); 

@@ -96,15 +96,6 @@
             "src/Kernel.php"
         ]
     },
-    "symfony/google-chat-notifier": {
-        "version": "5.3",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "master",
-            "version": "5.3",
-            "ref": "b114c8d95c4e187d8ea186be9ac3839602fec5ee"
-        }
-    },
     "symfony/http-client": {
         "version": "v5.2.6"
     },
@@ -124,6 +115,15 @@
             "branch": "master",
             "version": "1.0",
             "ref": "fadbfe33303a76e25cb63401050439aa9b1a9c7f"
+        }
+    },
+    "symfony/microsoft-teams-notifier": {
+        "version": "5.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "master",
+            "version": "5.3",
+            "ref": "9d3dcfded9e56435f75e0ee521f575c1deb12f21"
         }
     },
     "symfony/notifier": {
