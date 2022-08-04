@@ -25,7 +25,11 @@
         "preferred-install": {
             "*": "dist"
         },
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/flex": true,
+            "symfony/runtime": true
+        }
     },
     "autoload": {
         "psr-4": {
@@ -67,6 +71,6 @@
     "require-dev": {
         "symfony/maker-bundle": "^1.30",
         "symfony/web-profiler-bundle": "^5.4",
-        "symfony/stopwatch": "^5.4"
+        "symfony/stopwatch": "^6.1"
     }
 }
