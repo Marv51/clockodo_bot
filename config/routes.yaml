@@ -1,3 +1,7 @@
 test_notification:
     path: /test/notification
     controller: App\Controller\TestNotificationController::index
+
+test_teams_notification:
+    path: /test/teams
+    controller: App\Controller\TestNotificationController::teams
