@@ -10,8 +10,11 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\Notifier\Notification\Notification;
-use Symfony\Component\Notifier\NotifierInterface;
+use Symfony\Component\Notifier\ChatterInterface;
 use Symfony\Component\Notifier\Recipient\Recipient;
+use Symfony\Component\Notifier\Message\ChatMessage;
+use Symfony\Component\Notifier\Bridge\MicrosoftTeams\MicrosoftTeamsOptions;
+use Symfony\Component\Notifier\Bridge\MicrosoftTeams\Action\OpenUriAction;
 
 class SendNotificationsCommand extends Command
 {
@@ -25,11 +28,11 @@ class SendNotificationsCommand extends Command
         ;
     }
 
-    private NotifierInterface $notifier;
+    private ChatterInterface $notifier;
 
     private ForgottenEntryService $forgottenService;
 
-    public function __construct(NotifierInterface $notifier, ForgottenEntryService $forgottenService){
+    public function __construct(ChatterInterface $notifier, ForgottenEntryService $forgottenService){
         parent::__construct();
         $this->notifier = $notifier;
         $this->forgottenService = $forgottenService;
@@ -55,8 +58,14 @@ class SendNotificationsCommand extends Command
             //$notification = (new Notification('Clockodo Zeiterfassung'))
             //->content('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.')
 
-            $notification = (new Notification('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.'))
-            ->importance(Notification::IMPORTANCE_HIGH);
+            $notification = new ChatMessage('Vorsicht: Am '.$entry->format('l, d.m.Y'). ' wurde keine Zeit erfasst.');
+
+            $options = new MicrosoftTeamsOptions();
+        
+            $options->action((new OpenUriAction())
+            ->target("https://my.clockodo.com/de/entries/timetable/?day=" . $entry->format('Y-m-d') . "&view=week")->name("Eintragen"));
+            
+            $notification->options($options);
 
             $this->notifier->send($notification); 
 

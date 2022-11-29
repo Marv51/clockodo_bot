@@ -41,17 +41,17 @@ class  ClockodoService
 
         $response = $this->client->request(
             'GET',
-            'https://my.clockodo.com/api/entries?time_since='.$lastWeek->format('Y-m-d').'%2000:00:00&time_until='.$yesterday->format('Y-m-d').'%2023:59:59&users_id=119226',
+            'https://my.clockodo.com/api/v2/entries?time_since='.$lastWeek->format('Y-m-d').'T00:00:00Z&time_until='.$yesterday->format('Y-m-d').'T23:59:59Z&filter[users_id]=119226',
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
-                    'X-ClockodoApiKey' => $this->user_token
+                    'X-ClockodoApiKey' => $this->user_token,
+                    'X-Clockodo-External-Application' => 'Clockodo-Bot;marvin.ruehe@gb-t.de'
                 ],
             ]
         );
 
         $entry_days = [];
-
         foreach ($response->toArray()['entries'] as $entry){
             $date_from = new \DateTimeImmutable($entry['time_since']);
             $date_from = new \DateTimeImmutable($date_from->format('Y-m-d'));
@@ -72,7 +72,8 @@ class  ClockodoService
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
-                    'X-ClockodoApiKey' => $this->user_token
+                    'X-ClockodoApiKey' => $this->user_token,
+                    'X-Clockodo-External-Application' => 'Clockodo-Bot;marvin.ruehe@gb-t.de'
                 ],
             ]
         );
@@ -114,7 +115,8 @@ class  ClockodoService
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
-                    'X-ClockodoApiKey' => $this->user_token
+                    'X-ClockodoApiKey' => $this->user_token,
+                    'X-Clockodo-External-Application' => 'Clockodo-Bot;marvin.ruehe@gb-t.de'
                 ],
             ]
         );
