@@ -121,9 +121,9 @@
         "version": "5.4",
         "recipe": {
             "repo": "github.com/symfony/recipes",
-            "branch": "master",
+            "branch": "main",
             "version": "5.3",
-            "ref": "9d3dcfded9e56435f75e0ee521f575c1deb12f21"
+            "ref": "e4e1704f0b11573aaededc00640492c915de0bbe"
         }
     },
     "symfony/notifier": {
