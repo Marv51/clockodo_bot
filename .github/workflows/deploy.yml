@@ -14,7 +14,7 @@ jobs:
       - name: Run deploy script
         uses: garygrossgarten/github-action-ssh@release
         with:
-          host: gb-t.de
+          host: telani.net
           username: marvin
           password: ${{ secrets.DeployPassword }}
           port: 22222
