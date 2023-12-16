@@ -5,3 +5,9 @@ test_notification:
 test_teams_notification:
     path: /test/teams
     controller: App\Controller\TestNotificationController::teams
+    
+#controllers:
+#    resource:
+#        path: ../src/Controller/
+#        namespace: App\Controller
+#    type: attribute
