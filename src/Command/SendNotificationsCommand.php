@@ -15,17 +15,14 @@ use Symfony\Component\Notifier\Recipient\Recipient;
 use Symfony\Component\Notifier\Message\ChatMessage;
 use Symfony\Component\Notifier\Bridge\MicrosoftTeams\MicrosoftTeamsOptions;
 use Symfony\Component\Notifier\Bridge\MicrosoftTeams\Action\OpenUriAction;
+use Symfony\Component\Console\Attribute\AsCommand;
 
+#[AsCommand(name: 'app:sendNotifications',
+    description: 'This is the main command to send notifications as needed.',)]
 class SendNotificationsCommand extends Command
 {
-    protected static $defaultName = 'app:sendNotifications';
-    protected static $defaultDescription = 'This is the main command to send notifications as needed.';
-
-    protected function configure()
+    protected function configure() : void
     {
-        $this
-            ->setDescription(self::$defaultDescription)
-        ;
     }
 
     private ChatterInterface $notifier;
