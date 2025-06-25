@@ -1,21 +1,21 @@
-name: Deploy to production
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  deploy:
-
-    runs-on: ubuntu-latest
-
-    steps:        
-      - name: Run deploy script
-        uses: garygrossgarten/github-action-ssh@release
-        with:
-          host: telani.net
-          username: marvin
-          password: ${{ secrets.DeployPassword }}
-          port: 22222
-          command: ~/update-clockodo-bot.sh
+#name: Deploy to production
+#
+#on:
+#  push:
+#    branches:
+#      - main
+#
+#jobs:
+#  deploy:
+#
+#    runs-on: ubuntu-latest
+#
+#    steps:        
+#      - name: Run deploy script
+#        uses: garygrossgarten/github-action-ssh@release
+#        with:
+#          host: telani.net
+#          username: marvin
+#          password: ${{ secrets.DeployPassword }}
+#          port: 22222
+#          command: ~/update-clockodo-bot.sh
