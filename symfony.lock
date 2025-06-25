@@ -1,10 +1,4 @@
 {
-    "doctrine/inflector": {
-        "version": "2.0.3"
-    },
-    "nikic/php-parser": {
-        "version": "v4.10.4"
-    },
     "php": {
         "version": "7.4"
     },
@@ -19,6 +13,15 @@
     },
     "psr/log": {
         "version": "1.1.3"
+    },
+    "symfony/amazon-mailer": {
+        "version": "6.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "4.4",
+            "ref": "9648db3ecae5c8a6b1a5f74715d3907124348815"
+        }
     },
     "symfony/cache": {
         "version": "v5.2.6"
@@ -108,34 +111,16 @@
     "symfony/http-kernel": {
         "version": "v5.2.6"
     },
-    "symfony/maker-bundle": {
-        "version": "1.0",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "master",
-            "version": "1.0",
-            "ref": "fadbfe33303a76e25cb63401050439aa9b1a9c7f"
-        }
-    },
-    "symfony/microsoft-teams-notifier": {
-        "version": "5.4",
+    "symfony/mailer": {
+        "version": "6.4",
         "recipe": {
             "repo": "github.com/symfony/recipes",
             "branch": "main",
-            "version": "5.3",
-            "ref": "e4e1704f0b11573aaededc00640492c915de0bbe"
-        }
-    },
-    "symfony/notifier": {
-        "version": "5.4",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "5.0",
-            "ref": "178877daf79d2dbd62129dd03612cb1a2cb407cc"
+            "version": "4.3",
+            "ref": "09051cfde49476e3c12cd3a0e44289ace1c75a4f"
         },
         "files": [
-            "config/packages/notifier.yaml"
+            "config/packages/mailer.yaml"
         ]
     },
     "symfony/polyfill-intl-grapheme": {
@@ -172,9 +157,6 @@
     "symfony/service-contracts": {
         "version": "v2.4.0"
     },
-    "symfony/stopwatch": {
-        "version": "v5.3.0"
-    },
     "symfony/string": {
         "version": "v5.2.6"
     },
@@ -202,19 +184,6 @@
     },
     "symfony/var-exporter": {
         "version": "v5.2.4"
-    },
-    "symfony/web-profiler-bundle": {
-        "version": "6.4",
-        "recipe": {
-            "repo": "github.com/symfony/recipes",
-            "branch": "main",
-            "version": "6.1",
-            "ref": "e42b3f0177df239add25373083a564e5ead4e13a"
-        },
-        "files": [
-            "config/packages/web_profiler.yaml",
-            "config/routes/web_profiler.yaml"
-        ]
     },
     "symfony/yaml": {
         "version": "v5.2.5"
