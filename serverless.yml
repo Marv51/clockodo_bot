@@ -1,0 +1,66 @@
+# Read the documentation at https://bref.sh/docs/symfony/getting-started
+service: symfony
+
+# Set your team ID if you are using Bref Cloud
+#bref:
+#    team: my-team-id
+
+provider:
+    name: aws
+    # The AWS region in which to deploy (us-east-1 is the default)
+    region: eu-west-1
+    environment:
+        # Symfony environment variables
+        APP_ENV: prod
+        APP_SECRET: ${ssm:/clockodo-bot/APP_SECRET}
+        CLOCKODO_USER_ID: ${ssm:/clockodo-bot/CLOCKODO_USER_ID}
+        CLOCKODO_USER_EMAIL: ${ssm:/clockodo-bot/CLOCKODO_USER_EMAIL}
+        CLOCKODO_USER_TOKEN: ${ssm:/clockodo-bot/CLOCKODO_USER_TOKEN}
+        MAILER_DSN: ${ssm:/clockodo-bot/MAILER_DSN}
+
+plugins:
+    - ./vendor/bref/bref
+
+functions:
+
+    # This function runs the Symfony website/API
+    web:
+        handler: public/index.php
+        runtime: php-83-fpm
+        architecture: arm64
+        timeout: 28 # in seconds (API Gateway has a timeout of 29 seconds)
+        events:
+            - httpApi: '*'
+
+    # This function let us run console commands in Lambda
+    console:
+        handler: bin/console
+        runtime: php-83-console
+        architecture: arm64
+        timeout: 120 # in seconds
+
+    cron:
+        handler: bin/console
+        runtime: php-83-console
+        events:
+            - schedule:
+                rate: cron(0 9,11,14,15,16 * * ? *)
+                # The command needs to be passed as a JSON string
+                # (that is why it's quoted twice: '"..."')
+                input: '"app:sendNotifications"'
+
+package:
+    patterns:
+        # Excluded files and folders for deployment
+        - '!assets/**'
+        - '!node_modules/**'
+        - '!public/build/**'
+        - '!tests/**'
+        - '!var/**'
+        - '!.env.local'
+        - '!.env.dev'
+        # If you want to include files and folders that are part of excluded folders,
+        # add them at the end
+        - 'var/cache/prod/**'
+        - 'public/build/entrypoints.json'
+        - 'public/build/manifest.json'
