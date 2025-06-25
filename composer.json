@@ -6,16 +6,15 @@
     "minimum-stability": "dev",
     "prefer-stable": true,
     "require": {
-        "php": ">=7.4.0",
+        "php": ">=8.3.0",
         "ext-ctype": "*",
         "ext-iconv": "*",
+        "symfony/amazon-mailer": "6.4.*",
         "symfony/console": "^6.4",
         "symfony/dotenv": "^6.4",
         "symfony/flex": "^2.4.2",
         "symfony/framework-bundle": "^6.4",
         "symfony/http-client": "^6.4",
-        "symfony/microsoft-teams-notifier": "6.4.*",
-        "symfony/notifier": "^6.4",
         "symfony/runtime": "^6.4",
         "symfony/twig-bundle": "^6.4",
         "symfony/yaml": "^6.4"
@@ -45,7 +44,8 @@
         "symfony/polyfill-ctype": "*",
         "symfony/polyfill-iconv": "*",
         "symfony/polyfill-php72": "*",
-        "symfony/polyfill-php73": "*"
+        "symfony/polyfill-php73": "*",
+        "symfony/polyfill-php83": "*"
     },
     "scripts": {
         "auto-scripts": {
@@ -65,12 +65,10 @@
     "extra": {
         "symfony": {
             "allow-contrib": false,
-            "require": "6.4.*"
+            "require": "6.4.*",
+            "docker": false
         }
     },
     "require-dev": {
-        "symfony/maker-bundle": "^1.52",
-        "symfony/web-profiler-bundle": "^6.4",
-        "symfony/stopwatch": "^6.4"
     }
 }
