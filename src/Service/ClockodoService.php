@@ -11,8 +11,6 @@ class  ClockodoService
 
     private HttpClientInterface $client;
 
-    private string $host = "https://my.clockodo.com/api/";
-
     private string $user_id;
     private string $user_email;
     private string $user_token;
@@ -68,7 +66,7 @@ class  ClockodoService
     private function getNonBusinessDaysForYear(int $year) :  array{
         $response = $this->client->request(
             'GET',
-            'https://my.clockodo.com/api/nonbusinessdays?year='.$year.'&nonbusinessgroups_id=5627',
+            'https://my.clockodo.com/api/v2/nonbusinessdays?year='.$year.'&nonbusiness_group_id=5627',
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
@@ -80,8 +78,8 @@ class  ClockodoService
 
         $nonbusiness = [];
 
-        foreach ($response->toArray()['nonbusinessdays'] as $day){
-            $date = new \DateTimeImmutable($day['date']);
+        foreach ($response->toArray()['data'] as $day){
+            $date = new \DateTimeImmutable($day['evaluated_date']);
             $nonbusiness[] = $date;
         }
         return $nonbusiness;
@@ -111,7 +109,7 @@ class  ClockodoService
     private function getAbsencesForYear(int $year) : array {
         $response = $this->client->request(
             'GET',
-            'https://my.clockodo.com/api/absences?year='.$year.'&users_id='.$this->user_id,
+            'https://my.clockodo.com/api/v4/absences?filter[year][]='.$year.'&filter[users_id][]='.$this->user_id,
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
@@ -123,7 +121,7 @@ class  ClockodoService
 
         $absence_days = [];
 
-        foreach ($response->toArray()['absences'] as $absence){
+        foreach ($response->toArray()['data'] as $absence){
             if ($absence['status'] < 2){
                 $date_from = new \DateTimeImmutable($absence['date_since']);
                 $date_until = new \DateTimeImmutable($absence['date_until']);
