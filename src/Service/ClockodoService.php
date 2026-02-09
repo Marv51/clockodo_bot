@@ -66,7 +66,7 @@ class  ClockodoService
     private function getNonBusinessDaysForYear(int $year) :  array{
         $response = $this->client->request(
             'GET',
-            'https://my.clockodo.com/api/v2/nonbusinessdays?year='.$year.'&nonbusiness_group_id=5627',
+            'https://my.clockodo.com/api/v2/nonbusinessDays?year='.$year.'&nonbusiness_group_id=5627',
             [
                 'headers' => [
                     'X-ClockodoApiUser' => $this->user_email,
